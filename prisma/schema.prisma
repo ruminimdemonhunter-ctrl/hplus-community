@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model EarlyAccessLead {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  role        String
+  interest    String
+  missionNote String?
+  createdAt   DateTime @default(now())
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  role         String?
+  tagline      String?
+  bio          String?
+  skills       String[]        @default([])
+  interests    String[]        @default([])
+  availability String?
+  timezone     String?
+  links        Json?
+  mission      String?
+  lookingFor   String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  credential   AuthCredential?
+  projects     Project[]
+}
+
+model AuthCredential {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  ownerId         String
+  title           String
+  shortMission    String
+  description     String
+  stage           String
+  neededRoles     String[] @default([])
+  techStack       String[] @default([])
+  commitmentLevel String
+  workMode        String
+  location        String?
+  goalType        String
+  published       Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  owner           User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@index([published, createdAt])
+}

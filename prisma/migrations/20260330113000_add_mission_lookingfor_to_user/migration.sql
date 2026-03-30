@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "User"
+ADD COLUMN IF NOT EXISTS "mission" TEXT,
+ADD COLUMN IF NOT EXISTS "lookingFor" TEXT;

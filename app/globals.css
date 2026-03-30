@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040816;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(circle at 20% -12%, rgba(56, 189, 248, 0.16), transparent 30%),
+    radial-gradient(circle at 82% 8%, rgba(37, 99, 235, 0.12), transparent 28%),
+    #040816;
+  color: var(--foreground);
+}
+
+.font-heading {
+  font-family: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 95%;
+  }
+}
